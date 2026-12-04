@@ -25,10 +25,17 @@
     <div class="cap">iPhone 14 · 390 × 844</div>
     <iframe class="phone" id="frame390" src="../index.html" title="스타 디펜스 390x844"></iframe>
   </div>
-  <div class="col">
+  <div class="col" id="col360">
     <div class="cap">소형 안드로이드 · 360 × 780</div>
     <iframe class="phone small" id="frame360" src="../index.html" title="스타 디펜스 360x780"></iframe>
   </div>
 </div>
+<script>
+  // ?single=1 → 소형 프레임을 띄우지 않고 390×844 한 화면만 검증
+  if (location.search.indexOf('single') >= 0) {
+    var el = document.getElementById('col360');
+    if (el) el.remove();
+  }
+</script>
 </body>
 </html>
