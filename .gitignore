@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# 에디터 / IDE
+.vscode/
+.idea/
+*.swp
+
+# 로그 · 임시 파일
+*.log
+tmp/
+.cache/
+
+# 의존성 (빌드 도구 없이 쓰지만, 나중에 추가될 경우 대비)
+node_modules/
+dist/
+
+# 로컬 환경 변수 · 비밀 정보 — 절대 커밋하지 않습니다
+.env
+.env.*
+*.pem
+*.key
+secrets.json
