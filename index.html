@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>스타 디펜스 — 미네랄 프로토콜</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#080d15">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="자원 채굴 → 테크트리 건설 → 웨이브 방어. 모바일 세로형 스타크래프트풍 디펜스 게임.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ── 상단 상태 바 ───────────────────────────── -->
+  <header id="hud">
+    <div class="hud-row">
+      <div class="res">
+        <span class="chip"><i class="dot min"></i><b id="hud-min">250</b></span>
+        <span class="chip"><i class="dot gas"></i><b id="hud-gas">0</b></span>
+        <span class="chip"><i class="dot sup"></i><b id="hud-sup">5/10</b></span>
+      </div>
+      <div class="ctrls">
+        <button id="btn-speed" class="hbtn" type="button" aria-label="배속 전환">1×</button>
+        <button id="btn-pause" class="hbtn" type="button" aria-label="일시정지">❚❚</button>
+      </div>
+    </div>
+    <div class="hud-row hud-row2">
+      <div class="ccwrap">
+        <span class="cclabel">본진</span>
+        <div class="ccbar"><i id="hud-cc"></i></div>
+        <b id="hud-cchp">1600</b>
+      </div>
+      <div class="wavewrap">
+        <span class="wavelbl">WAVE <b id="hud-wave">0</b><em id="hud-wavemax">/10</em></span>
+        <span class="cd" id="hud-cd">00:24</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── 전장 ───────────────────────────────────── -->
+  <main id="stage">
+    <canvas id="board"></canvas>
+    <div id="toast" class="toast" hidden></div>
+    <div id="placehint" class="placehint" hidden>배치할 칸을 탭하세요</div>
+    <button id="btn-cancel" class="cancel" type="button" hidden>배치 취소 ✕</button>
+  </main>
+
+  <!-- ── 커맨드 덱 ──────────────────────────────── -->
+  <footer id="deck">
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-tab="unit" type="button">유닛</button>
+      <button class="tab" data-tab="build" type="button">건설</button>
+      <button class="tab" data-tab="up" type="button">업글</button>
+    </div>
+    <div id="cards" class="cards"></div>
+  </footer>
+
+  <!-- ── 오버레이 ───────────────────────────────── -->
+  <div id="overlay" class="overlay">
+    <div class="panel">
+      <div class="ov-kicker">STAR DEFENSE</div>
+      <h1 id="ov-title">스타 디펜스</h1>
+      <p id="ov-sub">자원 채굴 → 테크트리 건설 → 웨이브 방어</p>
+      <ul id="ov-list" class="ov-list"></ul>
+      <div class="ov-actions">
+        <button id="ov-primary" class="btn primary" type="button">전투 시작</button>
+        <button id="ov-secondary" class="btn ghost" type="button">다시 시작</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
