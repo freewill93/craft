@@ -191,7 +191,7 @@
 
       this.cards.forEach(function (c) {
         var st = self.cardState(s, c);
-        var sig = [st.note, st.badge, st.locked, st.affordable, st.maxed,
+        var sig = [st.note, st.badge, st.locked, st.affordable, st.maxed, st.soldOut,
           st.cost ? (st.cost.m || 0) + '/' + (st.cost.g || 0) : 'max',
           s.placing && s.placing.key === c.key].join('|');
         if (!force && sig === c.sig) return;
@@ -204,7 +204,9 @@
         c.badge.textContent = st.badge || '';
         c.badge.classList.toggle('hide', !st.badge);
 
-        if (st.maxed) {
+        if (st.soldOut) {
+          c.cost.innerHTML = '<span style="color:#7fe6c0;font-size:10px;letter-spacing:.4px">건설 완료</span>';
+        } else if (st.maxed) {
           c.cost.innerHTML = '<span style="color:#7fe6c0;font-size:10px;letter-spacing:.4px">MAX</span>';
         } else if (st.cost) {
           var html = '<span class="m"><i></i>' + (st.cost.m || 0) + '</span>';
@@ -254,7 +256,7 @@
         }
         if (!st.locked) {
           if (d.key === 'scv' && s.scvs.length >= CFG.MAX_SCVS) st.note = 'SCV 최대치';
-          else if (d.key === 'refinery' && s.refinery) { st.note = '건설됨'; st.maxed = true; st.cost = null; }
+          else if (d.key === 'refinery' && s.refinery) { st.note = '가스 채굴 중'; st.soldOut = true; st.cost = null; }
           else if (d.kind === 'unit' && s.supplyUsed + (d.supply || 0) > s.supplyCap) st.note = '인구수 부족 · 디포 필요';
         }
       }
