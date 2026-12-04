@@ -22,7 +22,7 @@
     START_SCVS: 6,
     START_SUPPLY_CAP: 10,
     MAX_SCVS: 14,
-    CC_HP: 1600,
+    CC_HP: 2000,
     MINERAL_CARRY: 5,
     GAS_CARRY: 5,
     SCV_SPEED: 68,
@@ -30,7 +30,7 @@
 
     /* ---- 웨이브 ---- */
     WAVE_FIRST_DELAY: 30,
-    WAVE_INTERVAL: 30,
+    WAVE_INTERVAL: 32,
     TOTAL_WAVES: 10,
     ENDLESS_HP_SCALE: 1.26,
     ENDLESS_DMG_SCALE: 1.12,
@@ -51,7 +51,7 @@
     },
     marine: {
       key: 'marine', name: '마린', kind: 'unit',
-      cost: { m: 50, g: 0 }, hp: 120, supply: 1, req: ['barracks'],
+      cost: { m: 50, g: 0 }, hp: 130, supply: 1, req: ['barracks'],
       desc: '지상·공중 원거리', color: '#4aa8ff', r: 12,
       atk: { dmg: 10, range: 152, cd: 0.7, target: 'both' }
     },
@@ -144,12 +144,12 @@
    * ============================================================ */
   var ENEMIES = {
     zergling: {
-      key: 'zergling', name: '저글링', hp: 36, speed: 54, flying: false,
-      atk: { dmg: 4, range: 26, cd: 1.05 }, r: 9, color: '#d24b3f'
+      key: 'zergling', name: '저글링', hp: 34, speed: 52, flying: false,
+      atk: { dmg: 3.5, range: 26, cd: 1.05 }, r: 9, color: '#d24b3f'
     },
     hydralisk: {
       key: 'hydralisk', name: '히드라리스크', hp: 78, speed: 40, flying: false,
-      atk: { dmg: 7, range: 112, cd: 1.2 }, r: 11, color: '#1fbf9b'
+      atk: { dmg: 6, range: 112, cd: 1.2 }, r: 11, color: '#1fbf9b'
     },
     mutalisk: {
       key: 'mutalisk', name: '뮤탈리스크', hp: 92, speed: 60, flying: true,
