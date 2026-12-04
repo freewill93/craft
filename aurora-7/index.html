@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>AURORA-7</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="hud-left">
+      <span class="title">AURORA-7</span>
+      <span id="wave-badge" class="wave">WAVE 1/10</span>
+    </div>
+    <div class="hud-res">
+      <span class="pill crystal"><svg viewBox="0 0 24 24" width="13" height="13"><path d="M12 2 L19 9 L12 22 L5 9 Z" fill="#38bdf8"/></svg><b id="res-crystal">0</b></span>
+      <span class="pill plasma"><svg viewBox="0 0 24 24" width="13" height="13"><circle cx="9" cy="14" r="5" fill="#22d3ee"/><circle cx="16" cy="10" r="3.4" fill="#22d3ee" opacity=".7"/></svg><b id="res-plasma">0</b></span>
+    </div>
+  </header>
+
+  <main id="field">
+    <canvas id="cv"></canvas>
+    <div id="banner" class="hidden"></div>
+    <button id="skip-btn" class="hidden">지금 시작 +25</button>
+    <div id="place-hint" class="hidden">빈 칸을 탭해 배치 · 우측 상단 ✕ 로 취소</div>
+    <button id="cancel-place" class="hidden">✕</button>
+    <div id="overlay" class="hidden">
+      <div id="overlay-card">
+        <div id="overlay-title"></div>
+        <div id="overlay-sub"></div>
+        <button id="overlay-main"></button>
+        <button id="overlay-sub-btn" class="hidden"></button>
+      </div>
+    </div>
+  </main>
+
+  <footer id="deck">
+    <nav id="tabs">
+      <button data-tab="unit">유닛</button>
+      <button data-tab="build" class="on">건설</button>
+      <button data-tab="upgrade">업글</button>
+    </nav>
+    <div id="cards"></div>
+    <div id="wave-progress"><div id="wave-progress-fill"></div></div>
+    <div id="wave-label">다음 웨이브까지 00:00</div>
+  </footer>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
