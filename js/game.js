@@ -383,7 +383,7 @@
         if (es[b].dead) continue;
         var dx = es[b].x - es[a].x, dy = es[b].y - es[a].y;
         var d2 = dx * dx + dy * dy;
-        var minD = (ENEMIES[es[a].type].r + ENEMIES[es[b].type].r) * 0.9;
+        var minD = (ENEMIES[es[a].type].r + ENEMIES[es[b].type].r) * 1.15;
         if (d2 > 0.0001 && d2 < minD * minD) {
           var dd2 = Math.sqrt(d2);
           var push = (minD - dd2) * 0.5;

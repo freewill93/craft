@@ -599,8 +599,8 @@
 
     drawStructureShape: function (d, def, s, t, prog) {
       var ctx = this.ctx;
-      var w = this.cellW * 0.74;
-      var h = this.cellH * 0.58;
+      var w = this.cellW * 0.86;
+      var h = this.cellH * 0.70;
       var col = def.color;
       var accent = rgba(col, 0.95);
 
@@ -754,7 +754,7 @@
 
     drawUnitShape: function (d, def, s, t) {
       var ctx = this.ctx;
-      var r = def.r;
+      var r = def.r * 1.32;
       var col = def.color;
       var aim = d.aim == null ? -Math.PI / 2 : d.aim;
 
