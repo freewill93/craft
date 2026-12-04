@@ -19,18 +19,18 @@
     /* ---- 경제 ---- */
     START_MINERALS: 300,
     START_GAS: 0,
-    START_SCVS: 5,
+    START_SCVS: 6,
     START_SUPPLY_CAP: 10,
     MAX_SCVS: 14,
     CC_HP: 1600,
-    MINERAL_CARRY: 4,
-    GAS_CARRY: 4,
-    SCV_SPEED: 64,
-    MINE_TIME: 0.85,
+    MINERAL_CARRY: 5,
+    GAS_CARRY: 5,
+    SCV_SPEED: 68,
+    MINE_TIME: 0.8,
 
     /* ---- 웨이브 ---- */
-    WAVE_FIRST_DELAY: 28,
-    WAVE_INTERVAL: 28,
+    WAVE_FIRST_DELAY: 30,
+    WAVE_INTERVAL: 30,
     TOTAL_WAVES: 10,
     ENDLESS_HP_SCALE: 1.26,
     ENDLESS_DMG_SCALE: 1.12,
@@ -51,9 +51,9 @@
     },
     marine: {
       key: 'marine', name: '마린', kind: 'unit',
-      cost: { m: 50, g: 0 }, hp: 110, supply: 1, req: ['barracks'],
+      cost: { m: 50, g: 0 }, hp: 120, supply: 1, req: ['barracks'],
       desc: '지상·공중 원거리', color: '#4aa8ff', r: 12,
-      atk: { dmg: 9, range: 134, cd: 0.72, target: 'both' }
+      atk: { dmg: 10, range: 138, cd: 0.7, target: 'both' }
     },
     firebat: {
       key: 'firebat', name: '파이어뱃', kind: 'unit',
@@ -166,8 +166,8 @@
    * groups: { t: 적 키, n: 마리 수, gap: 스폰 간격(초) }
    * ============================================================ */
   var WAVES = [
-    { label: '저글링 정찰대', groups: [{ t: 'zergling', n: 5, gap: 0.55 }] },
-    { label: '저글링 러시', groups: [{ t: 'zergling', n: 9, gap: 0.42 }] },
+    { label: '저글링 정찰대', groups: [{ t: 'zergling', n: 4, gap: 0.55 }] },
+    { label: '저글링 러시', groups: [{ t: 'zergling', n: 7, gap: 0.42 }] },
     { label: '히드라 혼성', groups: [
       { t: 'zergling', n: 8, gap: 0.4 },
       { t: 'hydralisk', n: 3, gap: 0.9 }
