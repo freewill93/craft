@@ -29,7 +29,7 @@
     MINE_TIME: 0.8,
 
     /* ---- 웨이브 ---- */
-    WAVE_FIRST_DELAY: 30,
+    WAVE_FIRST_DELAY: 40,
     WAVE_INTERVAL: 32,
     TOTAL_WAVES: 10,
     ENDLESS_HP_SCALE: 1.26,
@@ -76,7 +76,7 @@
   var BUILDINGS = {
     depot: {
       key: 'depot', name: '서플라이 디포', kind: 'building',
-      cost: { m: 100, g: 0 }, hp: 320, time: 6, req: [],
+      cost: { m: 100, g: 0 }, hp: 400, time: 6, req: [],
       desc: '인구수 +10', supply: 10, color: '#c9a227'
     },
     refinery: {
