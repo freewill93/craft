@@ -191,18 +191,31 @@
       ctx.fillStyle = lg;
       ctx.fillRect(W * 0.12, this.gridTop, W * 0.76, this.gridBottom - this.gridTop);
 
-      // 격자 칸 윤곽 (아주 옅게)
-      ctx.save();
-      ctx.strokeStyle = 'rgba(120,170,220,0.10)';
-      ctx.lineWidth = 1;
-      for (var r = 0; r < ROWS; r++) {
-        for (var c = 0; c < COLS; c++) {
-          var p = this.cellCenter(r * COLS + c);
-          rr(ctx, p.x - this.cellW / 2 + 3, p.y - this.cellH / 2 + 3, this.cellW - 6, this.cellH - 6, 8);
+      // 격자 칸 판（살짝 띄움）
+      for (var rr2 = 0; rr2 < ROWS; rr2++) {
+        for (var cc2 = 0; cc2 < COLS; cc2++) {
+          var pc = this.cellCenter(rr2 * COLS + cc2);
+          var x0 = pc.x - this.cellW / 2 + 4, y0 = pc.y - this.cellH / 2 + 4;
+          var w0 = this.cellW - 8, h0 = this.cellH - 8;
+          var pg = ctx.createLinearGradient(0, y0, 0, y0 + h0);
+          pg.addColorStop(0, 'rgba(90,140,200,0.055)');
+          pg.addColorStop(1, 'rgba(40,70,110,0.02)');
+          ctx.fillStyle = pg;
+          rr(ctx, x0, y0, w0, h0, 8);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(120,170,220,0.14)';
+          ctx.lineWidth = 1;
+          rr(ctx, x0 + 0.5, y0 + 0.5, w0 - 1, h0 - 1, 8);
           ctx.stroke();
         }
       }
-      ctx.restore();
+
+      // 가장자리 비네트
+      var vg = ctx.createRadialGradient(W / 2, this.H * 0.55, this.H * 0.25, W / 2, this.H * 0.55, this.H * 0.85);
+      vg.addColorStop(0, 'rgba(0,0,0,0)');
+      vg.addColorStop(1, 'rgba(0,0,0,0.45)');
+      ctx.fillStyle = vg;
+      ctx.fillRect(0, 0, W, H);
     },
 
     drawSpawnZone: function (t) {
@@ -233,8 +246,7 @@
       ctx.font = '600 9px ' + FONT;
       ctx.fillStyle = 'rgba(255,120,120,0.55)';
       ctx.textAlign = 'center';
-      ctx.letterSpacing = '2px';
-      ctx.fillText('적  스  폰', W / 2, 13);
+      ctx.fillText('▼  적  스  폰  ▼', W / 2, 14);
       ctx.restore();
     },
 

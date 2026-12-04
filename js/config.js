@@ -17,7 +17,7 @@
     PAD: 8,             // 좌우 여백
 
     /* ---- 경제 ---- */
-    START_MINERALS: 250,
+    START_MINERALS: 300,
     START_GAS: 0,
     START_SCVS: 5,
     START_SUPPLY_CAP: 10,
@@ -29,7 +29,7 @@
     MINE_TIME: 0.85,
 
     /* ---- 웨이브 ---- */
-    WAVE_FIRST_DELAY: 24,
+    WAVE_FIRST_DELAY: 28,
     WAVE_INTERVAL: 28,
     TOTAL_WAVES: 10,
     ENDLESS_HP_SCALE: 1.26,
