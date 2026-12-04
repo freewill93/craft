@@ -135,6 +135,7 @@
       this.drawGeyser(state, t);
       this.drawCC(state, t);
       if (state.placing) this.drawPlacement(state, t);
+      else if (state.selected != null) this.drawSelection(state, t);
 
       // SCV (채굴 애니메이션)
       for (var i = 0; i < state.scvs.length; i++) this.drawSCV(state.scvs[i], t);
@@ -538,6 +539,10 @@
     drawDefender: function (d, t) {
       var ctx = this.ctx;
       var p = this.cellCenter(d.cell);
+      if (d.moveT > 0 && d.moveFrom) {
+        var mk = Math.max(0, Math.min(1, d.moveT / 0.32));
+        p = { x: d.moveFrom.x + (p.x - d.moveFrom.x) * (1 - mk), y: d.moveFrom.y + (p.y - d.moveFrom.y) * (1 - mk) };
+      }
       var def = window.CRAFT.ALL[d.type];
       var building = d.kind === 'building';
       var scale = Math.min(this.cellW / 74, this.cellH / 84);
@@ -1063,6 +1068,60 @@
             ctx.stroke();
           }
         }
+      }
+    },
+
+    drawSelection: function (state, t) {
+      var ctx = this.ctx;
+      var pulse = 0.5 + 0.35 * Math.sin(t * 6);
+      var occupied = {};
+      for (var i = 0; i < state.defenders.length; i++) occupied[state.defenders[i].cell] = true;
+
+      // 이동 가능한 빈 칸
+      for (var r = 0; r < ROWS; r++) {
+        for (var c = 0; c < COLS; c++) {
+          var idx = r * COLS + c;
+          if (occupied[idx]) continue;
+          var p = this.cellCenter(idx);
+          var x = p.x - this.cellW / 2 + 5, y = p.y - this.cellH / 2 + 5;
+          var w = this.cellW - 10, h = this.cellH - 10;
+          ctx.fillStyle = 'rgba(87,226,164,0.045)';
+          rr(ctx, x, y, w, h, 8); ctx.fill();
+          ctx.strokeStyle = 'rgba(87,226,164,0.30)';
+          ctx.lineWidth = 1.2;
+          ctx.setLineDash([4, 5]);
+          rr(ctx, x, y, w, h, 8); ctx.stroke();
+          ctx.setLineDash([]);
+        }
+      }
+      // 선택된 방어선
+      var sp = this.cellCenter(state.selected);
+      ctx.strokeStyle = 'rgba(120,235,255,' + pulse + ')';
+      ctx.lineWidth = 2;
+      rr(ctx, sp.x - this.cellW / 2 + 3, sp.y - this.cellH / 2 + 3, this.cellW - 6, this.cellH - 6, 9);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(120,235,255,0.10)';
+      rr(ctx, sp.x - this.cellW / 2 + 3, sp.y - this.cellH / 2 + 3, this.cellW - 6, this.cellH - 6, 9);
+      ctx.fill();
+
+      // 이름표
+      var d = null;
+      for (var k = 0; k < state.defenders.length; k++) if (state.defenders[k].cell === state.selected) d = state.defenders[k];
+      if (d) {
+        var def = window.CRAFT.ALL[d.type];
+        ctx.font = '700 10px ' + FONT;
+        ctx.textAlign = 'center';
+        var label = def.name + '  ' + Math.ceil(d.hp) + '/' + Math.round(d.maxHp);
+        var tw = ctx.measureText(label).width + 14;
+        ctx.fillStyle = 'rgba(8,14,22,0.88)';
+        rr(ctx, sp.x - tw / 2, sp.y - this.cellH / 2 - 18, tw, 16, 6);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(120,200,240,0.35)';
+        ctx.lineWidth = 1;
+        rr(ctx, sp.x - tw / 2, sp.y - this.cellH / 2 - 18, tw, 16, 6);
+        ctx.stroke();
+        ctx.fillStyle = '#cfe9ff';
+        ctx.fillText(label, sp.x, sp.y - this.cellH / 2 - 7);
       }
     },
 

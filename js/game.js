@@ -71,6 +71,7 @@
       speed: 1,
       kills: 0,
       placing: null,
+      selected: null,
       toast: null,
       banner: null,
       endless: false,
@@ -211,6 +212,7 @@
     for (var i = 0; i < s.defenders.length; i++) {
       var d = s.defenders[i];
       if (d.spawnAnim > 0) d.spawnAnim -= dt;
+      if (d.moveT > 0) d.moveT -= dt;
 
       if (d.buildLeft > 0) {
         d.buildLeft -= dt;
@@ -582,11 +584,51 @@
       }
 
       s.placing = { key: key };
+      s.selected = null;
       return true;
     },
 
     cancelPlace: function () {
-      if (this.state) this.state.placing = null;
+      if (this.state) { this.state.placing = null; this.state.selected = null; }
+    },
+
+    /* 배치된 유닛·건물 선택 / 이동 */
+    defenderAt: function (cell) {
+      var s = this.state;
+      for (var i = 0; i < s.defenders.length; i++) if (s.defenders[i].cell === cell) return s.defenders[i];
+      return null;
+    },
+
+    selectAt: function (cell) {
+      var s = this.state;
+      if (s.phase !== 'playing') return false;
+      var d = cell >= 0 ? this.defenderAt(cell) : null;
+      if (d) {
+        if (d.buildLeft > 0) { toast(s, '건설 중인 건물은 이동할 수 없습니다', 'info'); return false; }
+        s.selected = (s.selected === cell) ? null : cell;
+        s.placing = null;
+        return true;
+      }
+      if (s.selected != null) {
+        return this.moveSelected(cell);
+      }
+      return false;
+    },
+
+    moveSelected: function (cell) {
+      var s = this.state;
+      if (s.selected == null) return false;
+      var d = this.defenderAt(s.selected);
+      if (!d) { s.selected = null; return false; }
+      if (cell < 0) { s.selected = null; return true; }
+      if (this.defenderAt(cell)) { toast(s, '이미 배치된 칸입니다', 'bad'); return false; }
+      var from = window.Renderer.cellCenter(d.cell);
+      d.moveFrom = { x: from.x, y: from.y };
+      d.moveT = 0.32;
+      d.cell = cell;
+      s.selected = null;
+      addEffect(s, { type: 'boom', x: from.x, y: from.y, r: 16, color: '#8fe3ff', ttl: 0.3, max: 0.3 });
+      return true;
     },
 
     placeAt: function (cell) {

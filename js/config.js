@@ -53,19 +53,19 @@
       key: 'marine', name: '마린', kind: 'unit',
       cost: { m: 50, g: 0 }, hp: 120, supply: 1, req: ['barracks'],
       desc: '지상·공중 원거리', color: '#4aa8ff', r: 12,
-      atk: { dmg: 10, range: 138, cd: 0.7, target: 'both' }
+      atk: { dmg: 10, range: 152, cd: 0.7, target: 'both' }
     },
     firebat: {
       key: 'firebat', name: '파이어뱃', kind: 'unit',
       cost: { m: 75, g: 25 }, hp: 155, supply: 1, req: ['barracks'],
       desc: '근거리 화염 광역', color: '#ff7a3c', r: 13,
-      atk: { dmg: 13, range: 64, cd: 0.95, target: 'ground', splash: 36 }
+      atk: { dmg: 13, range: 78, cd: 0.95, target: 'ground', splash: 38 }
     },
     tank: {
       key: 'tank', name: '시즈 탱크', kind: 'unit',
       cost: { m: 150, g: 100 }, hp: 240, supply: 2, req: ['factory'],
       desc: '초장거리 포격', color: '#a7b8cc', r: 17,
-      atk: { dmg: 34, range: 252, cd: 1.7, target: 'ground', splash: 42 }
+      atk: { dmg: 34, range: 282, cd: 1.7, target: 'ground', splash: 44 }
     }
   };
 
@@ -93,7 +93,7 @@
       key: 'bunker', name: '벙커', kind: 'building',
       cost: { m: 100, g: 0 }, hp: 620, time: 8, req: ['barracks'],
       desc: '방어 거점 (사거리 사격)', color: '#8a6a3d',
-      atk: { dmg: 10, range: 150, cd: 0.9, target: 'both' }
+      atk: { dmg: 11, range: 168, cd: 0.9, target: 'both' }
     },
     ebay: {
       key: 'ebay', name: '엔지니어링 베이', kind: 'building',
@@ -104,7 +104,7 @@
       key: 'turret', name: '미사일 터렛', kind: 'building',
       cost: { m: 75, g: 0 }, hp: 380, time: 7, req: ['ebay'],
       desc: '공중 전용 요격', color: '#93a0b8',
-      atk: { dmg: 16, range: 218, cd: 0.95, target: 'air' }
+      atk: { dmg: 16, range: 232, cd: 0.95, target: 'air' }
     },
     factory: {
       key: 'factory', name: '팩토리', kind: 'building',

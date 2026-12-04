@@ -72,18 +72,23 @@
       e.board.addEventListener('pointerdown', function (ev) {
         ev.preventDefault();
         var s = window.Game.state;
-        if (!s.placing) return;
+        if (s.phase !== 'playing') return;
         var r = e.board.getBoundingClientRect();
         var x = ev.clientX - r.left;
         var y = ev.clientY - r.top;
         var cell = window.Renderer.cellAt(x, y);
-        if (cell < 0) return;
-        window.Game.placeAt(cell);
+        if (s.placing) {
+          if (cell < 0) return;
+          window.Game.placeAt(cell);
+        } else {
+          window.Game.selectAt(cell);
+        }
         self.refreshCards(true);
       });
 
       e.cancel.addEventListener('click', function () {
         window.Game.cancelPlace();
+        window.Game.state.selected = null;
         self.refreshCards(true);
       });
 
@@ -122,6 +127,7 @@
 
     resetView: function () {
       this.overlayPhase = null;
+      this.hintMode = null;
       this.hudSig = '';
       this.els.pause.textContent = '❚❚';
       this.els.pause.classList.remove('on');
@@ -312,11 +318,14 @@
     },
 
     syncPlacement: function (s) {
-      var on = !!s.placing && s.phase === 'playing';
-      if (this.els.hint.hidden === on) {
-        this.els.hint.hidden = !on;
-        this.els.cancel.hidden = !on;
-      }
+      var placing = !!s.placing && s.phase === 'playing';
+      var moving = s.selected != null && s.phase === 'playing';
+      var mode = placing ? 'p' : moving ? 'm' : '';
+      if (mode === this.hintMode) return;
+      this.hintMode = mode;
+      this.els.hint.hidden = !mode;
+      this.els.cancel.hidden = !mode;
+      this.els.hint.textContent = placing ? '배치할 칸을 탭하세요' : '이동할 칸을 탭하세요';
     },
 
     syncToast: function (s) {
